@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
@@ -7,6 +8,16 @@ from backend.dashboard import DashboardModel
 
 HOST = "127.0.0.1"
 PORT = 8000
+
+FRONTEND_ROOT = (
+    Path(__file__).resolve().parents[1] / "frontend"
+)
+
+STATIC_ROUTES = {
+    "/": ("index.html", "text/html; charset=utf-8"),
+    "/style.css": ("style.css", "text/css; charset=utf-8"),
+    "/app.js": ("app.js", "text/javascript; charset=utf-8")
+}
 
 
 class DashboardHandler(BaseHTTPRequestHandler):
@@ -62,7 +73,57 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
         self.close_connection = True
 
+    def _send_static(self, filename, content_type):
+
+        path = FRONTEND_ROOT / filename
+
+        if path.is_symlink() or not path.is_file():
+            self._send_json(
+                404,
+                {"error": "Static resource unavailable"}
+            )
+            return
+
+        try:
+            body = path.read_bytes()
+        except OSError:
+            self._send_json(
+                500,
+                {"error": "Static resource unavailable"}
+            )
+            return
+
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'none'; "
+            "script-src 'self'; "
+            "style-src 'self'; "
+            "connect-src 'self'; "
+            "base-uri 'none'; "
+            "form-action 'none'; "
+            "frame-ancestors 'none'"
+        )
+
+        self.send_header("Connection", "close")
+        self.end_headers()
+        self.wfile.write(body)
+        self.close_connection = True
+
     def do_GET(self):
+
+        if self.path in STATIC_ROUTES:
+            filename, content_type = STATIC_ROUTES[self.path]
+            self._send_static(filename, content_type)
+            return
+
 
         if self.path == "/api/health":
 

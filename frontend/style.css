@@ -1,0 +1,140 @@
+:root {
+    color-scheme: dark;
+    --background: #080e17;
+    --panel: #111c2b;
+    --border: #243449;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 5%;
+    background: #0d1521;
+    border-bottom: 1px solid var(--border);
+}
+
+h1 {
+    margin: 0;
+    color: var(--accent);
+    font-size: 36px;
+    letter-spacing: 5px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-top: 0;
+}
+
+h3, p {
+    color: var(--muted);
+}
+
+.status {
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 10px;
+    border-radius: 6px;
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 24px;
+}
+
+.notice {
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    color: var(--accent);
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.summary, .registry, .metrics {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.panel strong {
+    font-size: 30px;
+    color: var(--accent);
+}
+
+.item {
+    background: #0b1420;
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.item h3 {
+    margin-top: 0;
+    color: var(--accent);
+}
+
+button {
+    background: #0369a1;
+    color: white;
+    padding: 12px 20px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #075985;
+}
+
+button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}

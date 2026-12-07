@@ -189,9 +189,15 @@ class TestBackendServer(unittest.TestCase):
             json.loads(body)["error"], "Not found"
         )
 
-    def test_root_not_implemented(self):
-        status, _, _ = self.request("GET", "/")
-        self.assertEqual(status, 404)
+    def test_root_dashboard(self):
+        status, headers, body = self.request("GET", "/")
+
+        self.assertEqual(status, 200)
+        self.assertEqual(
+            headers["Content-Type"],
+            "text/html; charset=utf-8"
+        )
+        self.assertIn(b"SPECTER", body)
 
     def test_post_blocked(self):
         status, _, _ = self.request(

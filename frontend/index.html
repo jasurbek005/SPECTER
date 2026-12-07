@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>SPECTER | Research Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>SPECTER</h1>
+        <p>Security Research Platform v0.1.0</p>
+    </div>
+    <span class="status" id="connection">
+        DISCONNECTED
+    </span>
+</header>
+
+<main>
+
+    <div class="notice">
+        OFFLINE SIMULATION — SYNTHETIC DATA ONLY
+    </div>
+
+    <section class="summary">
+
+        <article class="panel">
+            <h3>Virtual Protocols</h3>
+            <strong id="protocol-count">--</strong>
+        </article>
+
+        <article class="panel">
+            <h3>Scenarios</h3>
+            <strong id="scenario-count">--</strong>
+        </article>
+
+        <article class="panel">
+            <h3>Baseline Samples</h3>
+            <strong id="sample-count">--</strong>
+        </article>
+
+    </section>
+
+    <section class="panel">
+        <h2>Baseline Statistics</h2>
+
+        <p>Expected delivery</p>
+        <strong id="delivery">--</strong>
+
+        <p>Expected loss</p>
+        <strong id="loss">--</strong>
+    </section>
+
+    <section class="panel">
+        <h2>Virtual Protocol Registry</h2>
+        <div class="registry" id="protocols"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Scenario Registry</h2>
+        <div class="registry" id="scenarios"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Defense Evaluation — Example</h2>
+        <div class="metrics" id="defense"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Timing Metrics — Example</h2>
+        <div class="metrics" id="timing"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Dashboard Status</h2>
+        <button id="refresh" type="button">
+            Refresh Snapshot
+        </button>
+        <p id="message" role="status">
+            Waiting for local backend
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    SPECTER v0.1.0 |
+    Local Research Environment |
+    No RF Transmission
+</footer>
+
+</body>
+</html>
