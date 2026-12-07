@@ -1,3 +1,5 @@
+import { SimulationController } from "./simulation.mjs";
+
 "use strict";
 
 const element = (id) => document.getElementById(id);
@@ -210,4 +212,105 @@ document.addEventListener(
 
         refreshDashboard();
     }
+);
+
+// Browser-local synthetic model controls.
+
+function initializeSimulationPanel() {
+    const controller = new SimulationController();
+
+    const level = document.getElementById("model-level");
+    const start = document.getElementById("model-start");
+    const stop = document.getElementById("model-stop");
+    const emergency = document.getElementById("model-emergency");
+    const reset = document.getElementById("model-reset");
+    const message = document.getElementById("model-message");
+
+    function render() {
+        const result = controller.snapshot();
+
+        document.getElementById("model-state").textContent =
+            result.state;
+
+        document.getElementById("model-samples").textContent =
+            String(result.samples);
+
+        document.getElementById("model-delivered").textContent =
+            String(result.expectedDelivered);
+
+        document.getElementById("model-lost").textContent =
+            String(result.expectedLost);
+
+        document.getElementById("model-progress").value =
+            result.expectedDeliveryRatio * 100;
+
+        level.value = String(result.selectedLevel);
+
+        const standby = result.state === "STANDBY";
+        const running = result.state === "RUNNING";
+        const blocked = result.state === "EMERGENCY";
+
+        level.disabled = !standby;
+
+        start.disabled =
+            !standby || result.selectedLevel === 0;
+
+        stop.disabled = !running;
+        emergency.disabled = blocked;
+        reset.disabled = !blocked;
+    }
+
+    function transition(action, successMessage) {
+        try {
+            action();
+            message.textContent = successMessage;
+        } catch (error) {
+            message.textContent = "Invalid model transition";
+            console.error(error);
+        } finally {
+            render();
+        }
+    }
+
+    level.addEventListener("change", () => {
+        transition(
+            () => controller.selectLevel(Number(level.value)),
+            "Synthetic model level selected"
+        );
+    });
+
+    start.addEventListener("click", () => {
+        transition(
+            () => controller.start(),
+            "Synthetic calculation active"
+        );
+    });
+
+    stop.addEventListener("click", () => {
+        transition(
+            () => controller.stop(),
+            "Synthetic model stopped"
+        );
+    });
+
+    emergency.addEventListener("click", () => {
+        transition(
+            () => controller.emergencyStop(),
+            "Synthetic model blocked"
+        );
+    });
+
+    reset.addEventListener("click", () => {
+        transition(
+            () => controller.resetEmergency(),
+            "Synthetic model reset"
+        );
+    });
+
+    render();
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    initializeSimulationPanel
 );

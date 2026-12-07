@@ -6,7 +6,8 @@
           content="width=device-width, initial-scale=1.0">
     <title>SPECTER | Research Dashboard</title>
     <link rel="stylesheet" href="/style.css">
-    <script src="/app.js" defer></script>
+    <script type="module" src="/app.js"></script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
 
@@ -25,6 +26,79 @@
     <div class="notice">
         OFFLINE SIMULATION — SYNTHETIC DATA ONLY
     </div>
+
+
+    <section class="panel" id="simulation-panel">
+
+        <h2>Synthetic Simulation Control</h2>
+
+        <p>Browser-local mathematical model.
+           No physical signal transmission.</p>
+
+        <p>Model state:
+            <strong id="model-state">STANDBY</strong>
+        </p>
+
+        <label for="model-level">
+            Synthetic severity level
+        </label>
+
+        <select id="model-level">
+            <option value="0">0 — STANDBY</option>
+            <option value="1">1 — LOW</option>
+            <option value="2">2 — MODERATE</option>
+            <option value="3">3 — HIGH</option>
+            <option value="4">4 — CRITICAL</option>
+            <option value="5">5 — MAXIMUM</option>
+        </select>
+
+        <div class="model-controls">
+            <button id="model-start" disabled>
+                Start Model
+            </button>
+
+            <button id="model-stop" disabled>
+                Stop Model
+            </button>
+
+            <button id="model-emergency">
+                Emergency Stop
+            </button>
+
+            <button id="model-reset" disabled>
+                Reset
+            </button>
+        </div>
+
+        <div class="metrics">
+            <article class="item">
+                <h3>Synthetic Samples</h3>
+                <strong id="model-samples">1000</strong>
+            </article>
+
+            <article class="item">
+                <h3>Expected Delivered</h3>
+                <strong id="model-delivered">1000</strong>
+            </article>
+
+            <article class="item">
+                <h3>Expected Lost</h3>
+                <strong id="model-lost">0</strong>
+            </article>
+        </div>
+
+        <p>Expected delivery ratio</p>
+
+        <progress id="model-progress"
+                  max="100"
+                  value="100">
+        </progress>
+
+        <p id="model-message" role="status">
+            Synthetic model ready
+        </p>
+
+    </section>
 
     <section class="summary">
 

@@ -14,9 +14,14 @@ FRONTEND_ROOT = (
 )
 
 STATIC_ROUTES = {
+    "/favicon.svg": ("favicon.svg", "image/svg+xml"),
     "/": ("index.html", "text/html; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
-    "/app.js": ("app.js", "text/javascript; charset=utf-8")
+    "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+    "/simulation.mjs": (
+        "simulation.mjs",
+        "text/javascript; charset=utf-8"
+    )
 }
 
 
@@ -106,6 +111,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             "default-src 'none'; "
             "script-src 'self'; "
             "style-src 'self'; "
+            "img-src 'self'; "
             "connect-src 'self'; "
             "base-uri 'none'; "
             "form-action 'none'; "
