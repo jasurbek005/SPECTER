@@ -28,8 +28,8 @@ evaluating defensive security metrics.
 ## Quality Assurance
 
 - Python tests: 260
-- JavaScript tests: 55
-- Total passing tests: 315
+- JavaScript tests: 85
+- Total passing tests: 345
 
 ## Research Scope
 
