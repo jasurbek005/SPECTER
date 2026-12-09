@@ -1,22 +1,49 @@
-# SPECTER - Red Team Edition
+# SPECTER
 
-A controlled communication resilience testing
-and signal interference simulation platform.
+## Communication Resilience Research Platform
 
-## Platform
-- Kali Linux
-- Python 3.14
-- Modular simulation architecture
+SPECTER is an offline cybersecurity research platform
+for studying synthetic communication resilience and
+evaluating defensive security metrics.
 
 ## Features
-- Severity levels 0-5
-- Synthetic communication models
-- Automated experiments
-- Independent performance metrics
-- Competition reporting
 
-## Scope
-Isolated software simulation only.
+- Offline statistical simulation
+- Interactive browser dashboard
+- Synthetic communication profiles
+- Defense evaluation metrics
+- Detection and recovery timing analysis
+- JSON and CSV reporting
 
-## Status
-Development - v0.1.0
+## Technology Stack
+
+- Python 3.14
+- JavaScript
+- HTML5
+- CSS3
+- Node.js testing framework
+- Python unittest
+- Git
+
+## Quality Assurance
+
+- Python tests: 260
+- JavaScript tests: 30
+- Total passing tests: 290
+
+## Research Scope
+
+SPECTER processes synthetic data exclusively.
+It does not transmit radio signals, interfere with
+physical devices, or modify network interfaces.
+
+## Development Status
+
+Active development.
+
+Experiment analytics architecture is documented
+for a future development phase.
+
+## Author
+
+GitHub: https://github.com/jasurbek005
