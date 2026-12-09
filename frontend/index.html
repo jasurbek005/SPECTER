@@ -171,6 +171,47 @@
         </p>
     </section>
 
+
+    <section class="panel" id="defense-analytics-panel">
+
+        <h2>Synthetic Defense Analytics</h2>
+
+        <p>
+            Fixed educational classification datasets.
+            No physical device measurements.
+        </p>
+
+        <label for="defense-dataset">
+            Select synthetic dataset
+        </label>
+
+        <div class="model-controls">
+            <select id="defense-dataset" disabled>
+                <option value="">Waiting for data</option>
+            </select>
+        </div>
+
+        <h3>Classification Metrics</h3>
+
+        <div class="metrics"
+             id="defense-classification"></div>
+
+        <h3>Confusion Matrix</h3>
+
+        <div class="metrics"
+             id="defense-confusion"></div>
+
+        <h3>Error Rates</h3>
+
+        <div class="metrics"
+             id="defense-error-rates"></div>
+
+        <p id="defense-analytics-status" role="status">
+            Waiting for synthetic data
+        </p>
+
+    </section>
+
     <section class="summary">
 
         <article class="panel">

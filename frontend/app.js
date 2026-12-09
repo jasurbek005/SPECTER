@@ -98,6 +98,8 @@ function renderDashboard(data) {
         "scenario_id"
     );
 
+    renderDefenseAnalytics(data.defense_analytics);
+
     const defense = data.defense_example.evaluation;
 
     renderMetrics("defense", [
@@ -189,7 +191,10 @@ async function refreshDashboard() {
             "protocols",
             "scenarios",
             "defense",
-            "timing"
+            "timing",
+            "defense-classification",
+            "defense-confusion",
+            "defense-error-rates"
         ]) {
             element(id).replaceChildren();
         }
@@ -506,3 +511,97 @@ document.addEventListener(
     "DOMContentLoaded",
     initializeAnalyticsPanel
 );
+
+
+/* Fixed educational classification results. */
+
+function renderDefenseAnalytics(data) {
+
+    const selector = element("defense-dataset");
+
+    selector.disabled = true;
+    selector.onchange = null;
+    selector.replaceChildren();
+
+    for (const id of [
+        "defense-classification",
+        "defense-confusion",
+        "defense-error-rates"
+    ]) {
+        element(id).replaceChildren();
+    }
+
+    if (
+        !data ||
+        data.data_type !== "synthetic" ||
+        !Array.isArray(data.datasets) ||
+        data.datasets.length !== 4
+    ) {
+        setText(
+            "defense-analytics-status",
+            "Synthetic data unavailable"
+        );
+        return;
+    }
+
+    const datasets = new Map();
+
+    for (const dataset of data.datasets) {
+
+        datasets.set(dataset.dataset_id, dataset);
+
+        const option = document.createElement("option");
+
+        option.value = dataset.dataset_id;
+
+        option.textContent =
+            `${dataset.dataset_id} - ${dataset.dataset_name}`;
+
+        selector.append(option);
+    }
+
+    const format = value =>
+        value === null ? "N/A" : percentage(value);
+
+    function renderSelected() {
+
+        const dataset = datasets.get(selector.value);
+
+        if (!dataset) {
+            return;
+        }
+
+        const metrics = dataset.evaluation;
+
+        renderMetrics("defense-classification", [
+            ["Accuracy", format(metrics.accuracy)],
+            ["Precision", format(metrics.precision)],
+            ["Recall", format(metrics.recall)],
+            ["F1 Score", format(metrics.f1_score)]
+        ]);
+
+        renderMetrics("defense-confusion", [
+            ["True Positive", String(metrics.true_positive)],
+            ["False Negative", String(metrics.false_negative)],
+            ["False Positive", String(metrics.false_positive)],
+            ["True Negative", String(metrics.true_negative)]
+        ]);
+
+        renderMetrics("defense-error-rates", [
+            ["False Positive Rate",
+                format(dataset.false_positive_rate)],
+            ["False Negative Rate",
+                format(dataset.false_negative_rate)]
+        ]);
+
+        setText(
+            "defense-analytics-status",
+            `Synthetic observations: ${metrics.samples}`
+        );
+    }
+
+    selector.onchange = renderSelected;
+    selector.disabled = false;
+
+    renderSelected();
+}

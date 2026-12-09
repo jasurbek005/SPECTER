@@ -48,8 +48,63 @@ class TestDashboardModel(unittest.TestCase):
                 "protocols",
                 "scenarios",
                 "defense_example",
-                "timing_example"
+                "timing_example",
+                "defense_analytics"
             }
+        )
+
+    def test_defense_analytics_schema(self):
+        analytics = self.snapshot()["defense_analytics"]
+
+        self.assertEqual(
+            set(analytics),
+            {
+                "application",
+                "version",
+                "mode",
+                "data_type",
+                "dataset_count",
+                "datasets"
+            }
+        )
+
+    def test_defense_analytics_identity(self):
+        analytics = self.snapshot()["defense_analytics"]
+
+        self.assertEqual(analytics["application"], "SPECTER")
+        self.assertEqual(analytics["version"], "0.4.0")
+        self.assertEqual(analytics["data_type"], "synthetic")
+        self.assertEqual(
+            analytics["mode"],
+            "offline-synthetic-analytics"
+        )
+
+    def test_defense_analytics_datasets(self):
+        analytics = self.snapshot()["defense_analytics"]
+
+        self.assertEqual(analytics["dataset_count"], 4)
+
+        self.assertEqual(
+            [d["dataset_id"] for d in analytics["datasets"]],
+            ["D01", "D02", "D03", "D04"]
+        )
+
+    def test_defense_analytics_undefined_rates(self):
+        datasets = self.snapshot()["defense_analytics"]["datasets"]
+
+        self.assertIsNone(datasets[2]["false_positive_rate"])
+        self.assertIsNone(datasets[3]["false_negative_rate"])
+
+    def test_defense_analytics_isolation(self):
+        snapshot = self.snapshot()
+
+        snapshot["defense_analytics"]["datasets"].clear()
+
+        fresh = self.snapshot()
+
+        self.assertEqual(
+            len(fresh["defense_analytics"]["datasets"]),
+            4
         )
 
     def test_initial_severity(self):

@@ -1,5 +1,7 @@
 from dataclasses import asdict
 
+from backend.defense_dashboard import DefenseDashboardModel
+
 from core.severity.controller import SeverityController
 from core.simulation.engine import SimulationEngine
 from core.protocols.registry import ProtocolRegistry
@@ -54,5 +56,6 @@ class DashboardModel:
                 for scenario in self._scenarios.list_scenarios()
             ],
             "defense_example": evaluation.to_dict(),
-            "timing_example": timing.to_dict()
+            "timing_example": timing.to_dict(),
+            "defense_analytics": DefenseDashboardModel().snapshot()
         }
