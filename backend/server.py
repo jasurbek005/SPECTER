@@ -18,6 +18,15 @@ STATIC_ROUTES = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+
+    "/history.mjs": (
+        "history.mjs",
+        "text/javascript; charset=utf-8"
+    ),
+    "/analytics.mjs": (
+        "analytics.mjs",
+        "text/javascript; charset=utf-8"
+    ),
     "/simulation.mjs": (
         "simulation.mjs",
         "text/javascript; charset=utf-8"

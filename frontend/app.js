@@ -1,5 +1,9 @@
 import { SimulationController } from "./simulation.mjs";
 
+
+import { ExperimentHistory } from "./history.mjs";
+import { StatisticalAnalytics } from "./analytics.mjs";
+
 "use strict";
 
 const element = (id) => document.getElementById(id);
@@ -313,4 +317,116 @@ function initializeSimulationPanel() {
 document.addEventListener(
     "DOMContentLoaded",
     initializeSimulationPanel
+);
+
+
+// Independent synthetic analytics demonstration.
+
+function initializeAnalyticsPanel() {
+    const history = new ExperimentHistory(100);
+
+    const demo = element("analytics-demo");
+    const clear = element("analytics-clear");
+
+    const format = value =>
+        value === null ? "--" : percentage(value);
+
+    function renderAnalytics() {
+        const records = history.list();
+        const stats = StatisticalAnalytics.summarize(records);
+
+        setText("analytics-count", stats.count);
+        setText("analytics-samples", stats.samples);
+        setText("analytics-mean", format(stats.mean));
+        setText(
+            "analytics-weighted",
+            format(stats.weightedDeliveryRatio)
+        );
+        setText("analytics-median", format(stats.median));
+
+        setText(
+            "analytics-deviation",
+            stats.standardDeviation === null
+                ? "--"
+                : `${(stats.standardDeviation * 100).toFixed(2)} pp`
+        );
+
+        const chart = element("analytics-chart");
+        const rows = element("analytics-rows");
+
+        chart.replaceChildren();
+        rows.replaceChildren();
+
+        for (const record of records) {
+            const bar = document.createElement("div");
+            bar.className = "analytics-bar";
+
+            const label = document.createElement("span");
+            label.textContent = `E${record.id}`;
+
+            const progress = document.createElement("progress");
+            progress.max = 100;
+            progress.value = record.deliveryRatio * 100;
+            progress.setAttribute(
+                "aria-label",
+                `Example ${record.id} delivery ratio`
+            );
+
+            const value = document.createElement("span");
+            value.textContent = percentage(record.deliveryRatio);
+
+            bar.append(label, progress, value);
+            chart.append(bar);
+
+            const row = document.createElement("tr");
+
+            for (const field of [
+                record.id,
+                record.samples,
+                record.delivered,
+                record.lost,
+                percentage(record.deliveryRatio)
+            ]) {
+                const cell = document.createElement("td");
+                cell.textContent = String(field);
+                row.append(cell);
+            }
+
+            rows.append(row);
+        }
+
+        clear.disabled = records.length === 0;
+    }
+
+    demo.addEventListener("click", () => {
+        history.clear();
+
+        for (const delivered of [800, 900, 750, 850, 900]) {
+            history.add({
+                dataType: "synthetic",
+                samples: 1000,
+                delivered,
+                lost: 1000 - delivered
+            });
+        }
+
+        renderAnalytics();
+        setText(
+            "analytics-message",
+            "Fixed synthetic example dataset loaded"
+        );
+    });
+
+    clear.addEventListener("click", () => {
+        history.clear();
+        renderAnalytics();
+        setText("analytics-message", "Example history cleared");
+    });
+
+    renderAnalytics();
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    initializeAnalyticsPanel
 );

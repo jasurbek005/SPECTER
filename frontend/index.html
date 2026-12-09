@@ -100,6 +100,71 @@
 
     </section>
 
+
+    <section class="panel" id="analytics-panel">
+        <h2>Synthetic Experiment Analytics</h2>
+        <p>Fixed demonstration datasets — offline statistics only.</p>
+
+        <div class="model-controls">
+            <button id="analytics-demo" type="button">
+                Load Example Dataset
+            </button>
+            <button id="analytics-clear" type="button">
+                Clear History
+            </button>
+        </div>
+
+        <div class="metrics">
+            <article class="item">
+                <h3>Experiments</h3>
+                <strong id="analytics-count">0</strong>
+            </article>
+            <article class="item">
+                <h3>Total Samples</h3>
+                <strong id="analytics-samples">0</strong>
+            </article>
+            <article class="item">
+                <h3>Mean Delivery</h3>
+                <strong id="analytics-mean">--</strong>
+            </article>
+            <article class="item">
+                <h3>Weighted Delivery</h3>
+                <strong id="analytics-weighted">--</strong>
+            </article>
+            <article class="item">
+                <h3>Median</h3>
+                <strong id="analytics-median">--</strong>
+            </article>
+            <article class="item">
+                <h3>Standard Deviation</h3>
+                <strong id="analytics-deviation">--</strong>
+            </article>
+        </div>
+
+        <h3>Example Dataset Chart</h3>
+        <div id="analytics-chart"></div>
+
+        <h3>Experiment History</h3>
+        <div class="analytics-table-wrap">
+            <table class="analytics-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Samples</th>
+                        <th>Delivered</th>
+                        <th>Lost</th>
+                        <th>Ratio</th>
+                    </tr>
+                </thead>
+                <tbody id="analytics-rows"></tbody>
+            </table>
+        </div>
+
+        <p id="analytics-message" role="status">
+            No example records loaded
+        </p>
+    </section>
+
     <section class="summary">
 
         <article class="panel">
