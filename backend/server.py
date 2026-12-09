@@ -23,6 +23,10 @@ STATIC_ROUTES = {
         "history.mjs",
         "text/javascript; charset=utf-8"
     ),
+    "/export.mjs": (
+        "export.mjs",
+        "text/javascript; charset=utf-8"
+    ),
     "/analytics.mjs": (
         "analytics.mjs",
         "text/javascript; charset=utf-8"

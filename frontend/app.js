@@ -3,6 +3,7 @@ import { SimulationController } from "./simulation.mjs";
 
 import { ExperimentHistory } from "./history.mjs";
 import { StatisticalAnalytics } from "./analytics.mjs";
+import { ExperimentExporter } from "./export.mjs";
 
 "use strict";
 
@@ -327,6 +328,79 @@ function initializeAnalyticsPanel() {
 
     const demo = element("analytics-demo");
     const clear = element("analytics-clear");
+    const jsonButton = element("analytics-json");
+    const csvButton = element("analytics-csv");
+
+    function exportExample(format) {
+        const records = history.list();
+
+        if (records.length === 0) {
+            return;
+        }
+
+        let url;
+
+        try {
+            const isJSON = format === "json";
+
+            const content = isJSON
+                ? ExperimentExporter.toJSON(records)
+                : ExperimentExporter.toCSV(records);
+
+            const blob = new Blob([content], {
+                type: isJSON
+                    ? "application/json;charset=utf-8"
+                    : "text/csv;charset=utf-8"
+            });
+
+            url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = isJSON
+                ? "specter-experiments.json"
+                : "specter-experiments.csv";
+
+            document.body.append(link);
+
+            try {
+                link.click();
+            } finally {
+                link.remove();
+            }
+
+            setText(
+                "analytics-message",
+                "Synthetic export requested"
+            );
+
+        } catch (error) {
+            setText(
+                "analytics-message",
+                "Export failed"
+            );
+            console.error(error);
+
+        } finally {
+            if (url) {
+                setTimeout(
+                    () => URL.revokeObjectURL(url),
+                    1000
+                );
+            }
+        }
+    }
+
+    jsonButton.addEventListener(
+        "click",
+        () => exportExample("json")
+    );
+
+    csvButton.addEventListener(
+        "click",
+        () => exportExample("csv")
+    );
 
     const format = value =>
         value === null ? "--" : percentage(value);
@@ -396,6 +470,8 @@ function initializeAnalyticsPanel() {
         }
 
         clear.disabled = records.length === 0;
+        jsonButton.disabled = records.length === 0;
+        csvButton.disabled = records.length === 0;
     }
 
     demo.addEventListener("click", () => {
